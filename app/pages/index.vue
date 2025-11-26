@@ -8,13 +8,15 @@
       />
       <NewsCard
           v-for="(item, index) in items"
-          :key="index"
+          :key="item.url || index"
           :title="item.title"
           :url="item.url"
           :score="item.score"
           :user="item.user"
           :age="item.age"
           :comments="item.comments"
+          :is-favorite="isFavorite(item)"
+          :toggle-favorite="() => toggleFavorite(item)"
       />
       <!-- Sentinel for infinite scroll -->
       <div ref="loadMoreRef" style="height: 1px;"></div>
@@ -25,6 +27,7 @@
 import { ref, onMounted, onUnmounted, watch } from 'vue';
 
 const { items, fetchNews, search, page } = useNews();
+const { isFavorite, toggleFavorite } = useFavorites();
 const route = useRoute();
 const router = useRouter();
 const loadMoreRef = ref(null);

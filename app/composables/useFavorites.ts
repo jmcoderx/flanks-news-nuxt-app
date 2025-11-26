@@ -32,7 +32,7 @@ function loadFromStorage() {
 }
 
 function isFavorite(item: FavoriteItem): boolean {
-    return favoriteUrls.has(item.url);
+    return favorites.value.some((fav) => fav.url === item.url);
 }
 
 function toggleFavorite(item: FavoriteItem) {
