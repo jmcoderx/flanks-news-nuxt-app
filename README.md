@@ -1,75 +1,39 @@
-# Nuxt Minimal Starter
+# Flanks News Frontend (Nuxt 4)
 
-Look at the [Nuxt documentation](https://nuxt.com/docs/getting-started/introduction) to learn more.
+Nuxt 4 frontend for the Flanks news challenge.
 
-## Setup
+Features:
 
-Make sure to install dependencies:
+- Infinite scrolling homepage (news feed from the provided API)
+- Search using the `/search?text=` endpoint (query synced with the URL)
+- Favorite / unfavorite news, persisted in `localStorage`
+- Dedicated `/favorites` page to view and manage favorite news
+
+This frontend expects the **News API** from the root project to be running on `http://localhost:4000` (see the main challenge README for API setup).
+
+---
+
+## Run Project with Docker
+
+From the `flanks-news-app` folder:
 
 ```bash
-# npm
+# Build the Docker image (run once, or whenever the Dockerfile/deps change)
+docker build -t flanks-news-frontend .
+
+# Run the frontend container on port 3000
+docker run --rm --name flanks-news-frontend -p 3000:3000 flanks-news-frontend
+```
+
+Then open:
+
+* http://localhost:3000
+
+## Local Development
+
+From the `flanks-news-app` folder:
+
+```bash
 npm install
-
-# pnpm
-pnpm install
-
-# yarn
-yarn install
-
-# bun
-bun install
-```
-
-## Development Server
-
-Start the development server on `http://localhost:3000`:
-
-```bash
-# npm
 npm run dev
-
-# pnpm
-pnpm dev
-
-# yarn
-yarn dev
-
-# bun
-bun run dev
 ```
-
-## Production
-
-Build the application for production:
-
-```bash
-# npm
-npm run build
-
-# pnpm
-pnpm build
-
-# yarn
-yarn build
-
-# bun
-bun run build
-```
-
-Locally preview production build:
-
-```bash
-# npm
-npm run preview
-
-# pnpm
-pnpm preview
-
-# yarn
-yarn preview
-
-# bun
-bun run preview
-```
-
-Check out the [deployment documentation](https://nuxt.com/docs/getting-started/deployment) for more information.
