@@ -13,6 +13,7 @@ export function useNews() {
 const items = ref<NewsItem[]>([]);
 const page = ref(1);
 const loading = ref(false);
+const search = ref('');
 
 async function fetchNews() {
   if (loading.value) {
@@ -33,6 +34,7 @@ return {
     items,
     page,
     loading,
-    fetchNews
+    fetchNews,
+    search
   }
 }
