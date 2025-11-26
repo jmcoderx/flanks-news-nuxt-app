@@ -12,10 +12,26 @@ Features:
 This frontend expects the **News API** from the root project to be running on `http://localhost:4000` (see the main challenge README for API setup).
 
 ---
+## Getting started (API + Frontend)
 
-## Run Project with Docker
+1. **Start the News API** (original challenge repo)
 
-From the `flanks-news-app` folder:
+```bash
+git clone https://github.com/Janmuixi/front-challenge.git
+cd front-challenge
+docker compose up -d
+```
+
+2. **Start this frontend (Nuxt 4 app)**
+
+```bash
+git clone https://github.com/jmcoderx/flanks-news-nuxt-app.git
+cd flanks-news-nuxt-app
+```
+
+## Running the project with Docker
+
+From the `flanks-news-nuxt-app` folder in a new terminal:
 
 ```bash
 # Build the Docker image (run once, or whenever the Dockerfile/deps change)
@@ -29,9 +45,9 @@ Then open:
 
 * http://localhost:3000
 
-## Local Development
+## Local development
 
-From the `flanks-news-app` folder:
+From the `flanks-news-nuxt-app` folder:
 
 ```bash
 npm install
