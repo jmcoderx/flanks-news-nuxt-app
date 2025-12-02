@@ -1,4 +1,4 @@
-# Flanks News Frontend (Nuxt 4)
+# News Frontend App (Nuxt 4)
 
 Nuxt 4 frontend for the Flanks news challenge.
 
